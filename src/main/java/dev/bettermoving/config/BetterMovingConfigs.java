@@ -86,6 +86,23 @@ public final class BetterMovingConfigs implements IConfigHandler {
                     comment("ignoreSprintHunger"),
                     prettyName("ignoreSprintHunger"));
 
+    public static final ConfigBooleanHotkeyed SIMULATE_BOAT_SPEED =
+            new ConfigBooleanHotkeyed(
+                    "simulateBoatSpeed",
+                    false,
+                    "",
+                    comment("simulateBoatSpeed"),
+                    prettyName("simulateBoatSpeed"));
+
+    public static final ConfigDouble SIMULATED_BOAT_TARGET_SPEED =
+            new ConfigDouble(
+                    "simulatedBoatTargetSpeed",
+                    8.0,
+                    0.0,
+                    Double.MAX_VALUE,
+                    false,
+                    comment("simulatedBoatTargetSpeed"));
+
     public static final ConfigBooleanHotkeyed IGNORE_SLIPPERY_BLOCKS =
             new ConfigBooleanHotkeyed(
                     "ignoreSlipperyBlocks",
@@ -240,6 +257,8 @@ public final class BetterMovingConfigs implements IConfigHandler {
             MODEL,
             VIRTUAL_PLATFORM,
             VOID_PROTECTION_PLATFORM,
+            SIMULATE_BOAT_SPEED,
+            SIMULATED_BOAT_TARGET_SPEED,
             IGNORE_SPRINT_HUNGER,
             IGNORE_SLIPPERY_BLOCKS,
             SIMULATE_RIPTIDE_ANYWHERE,
@@ -267,6 +286,7 @@ public final class BetterMovingConfigs implements IConfigHandler {
             IGNORE_FLUID_PHYSICS,
             VIRTUAL_PLATFORM,
             VOID_PROTECTION_PLATFORM,
+            SIMULATE_BOAT_SPEED,
             IGNORE_SPRINT_HUNGER,
             IGNORE_SLIPPERY_BLOCKS,
             SIMULATE_RIPTIDE_ANYWHERE,
@@ -290,6 +310,7 @@ public final class BetterMovingConfigs implements IConfigHandler {
             MODEL,
             VIRTUAL_PLATFORM,
             VOID_PROTECTION_PLATFORM,
+            SIMULATE_BOAT_SPEED,
             IGNORE_SPRINT_HUNGER,
             IGNORE_SLIPPERY_BLOCKS,
             SIMULATE_RIPTIDE_ANYWHERE,
@@ -308,6 +329,7 @@ public final class BetterMovingConfigs implements IConfigHandler {
             SIMULATED_JUMP_BOOST_LEVEL,
             SIMULATED_DOLPHINS_GRACE_LEVEL,
             SIMULATED_ELYTRA_FIREWORK_TARGET_SPEED,
+            SIMULATED_BOAT_TARGET_SPEED,
             ELYTRA_FIREWORK_LIFETIME_FLIGHT_1,
             ELYTRA_FIREWORK_LIFETIME_FLIGHT_2,
             ELYTRA_FIREWORK_LIFETIME_FLIGHT_3,

@@ -3,7 +3,7 @@
 BetterMoving is a client-only Fabric mod for Minecraft 1.20.1. It provides
 configurable movement overrides through a MaLiLib configuration screen,
 including fluid movement, a momentum-reset hotkey, invisible platforms,
-simulated potion effects, client-side Riptide, and Elytra firework controls.
+simulated potion effects, client-side Riptide, boat speed, and Elytra firework controls.
 
 Current version: **1.14.4** for Minecraft 1.20.1.
 
@@ -11,7 +11,8 @@ Build this version using the instructions below, or download a published
 version from [GitHub Releases](https://github.com/GloryRedstoneUnion/BetterMoving/releases).
 Version 1.14.4 fixes locally driven boats falling through `Virtual platform`,
 including chest boats and bamboo rafts. Enabling the platform while driving
-a boat records the bottom of the hull as its fixed height.
+a boat records the bottom of the hull as its fixed height. It also adds a
+configurable horizontal target speed for locally driven boats.
 
 Install BetterMoving only on the client. It changes local movement prediction,
 not server rules. Servers can reject or correct movement, and server-side
@@ -111,6 +112,28 @@ Empty boats and boats driven by other entities remain unaffected.
 
 Toggle the option off and on to record a different height. Respawning,
 reconnecting, or changing dimension also captures a fresh height.
+
+### Boat target speed
+
+Enable `Simulate boat target speed` and set `Simulated boat target speed (m/s)`
+to adjust the horizontal equilibrium speed while continuously paddling forward.
+The value defaults to **8 m/s**, accepts `0` to `Double.MAX_VALUE`, and is
+converted to meters per tick using `V / 20`, like the Elytra firework target
+speed setting. The toggle defaults to off and supports an optional hotkey.
+
+Paddle acceleration accounts for the current surface drag, so the configured
+forward target applies on water, ordinary ground, ice, and `Virtual platform`.
+The boat accelerates toward the target instead of teleporting or changing its
+position directly. Steering and paddle animations remain normal. Reverse and
+turn-only paddling keep their vanilla speed proportions; reverse reaches
+one eighth of the forward target. Releasing the controls preserves ordinary
+coasting and surface drag. Gravity, buoyancy, and collisions still apply.
+
+At `0`, paddling adds no horizontal acceleration; existing momentum still
+decays normally. Disabling the toggle immediately restores vanilla paddle
+acceleration. The feature supports boats, chest boats, and bamboo rafts driven
+by the local player. Empty boats, remotely driven boats, and server-side
+physics are unaffected. Normal movement and paddle synchronization continues.
 
 ### Void protection platform
 
@@ -313,6 +336,7 @@ Run the disposable client compatibility suite:
   -PbettermovingCompatTest \
   -PbettermovingMovementCompatTest \
   -PbettermovingPlatformCompatTest \
+  -PbettermovingBoatSpeedCompatTest \
   -PbettermovingSprintCompatTest \
   -PbettermovingSlipperinessCompatTest \
   -PbettermovingPotionEffectsCompatTest \
@@ -330,6 +354,11 @@ the momentum-reset hotkey, virtual-platform mining-speed isolation, and
 unpowered Elytra hovering. Platform checks also cover all boat and chest boat
 variants, sliding and paddling, mounted activation, fixed heights across
 boarding and dismounting, toggling, and remote-driver and server isolation.
+
+Boat speed checks measure real per-tick displacement and equilibrium on water,
+stone, ice, blue ice, and virtual platforms. They also cover all boat and chest
+boat variants, reverse and steering inputs, gravity, coasting, zero and maximum
+targets, live toggling, settings persistence, and client/server isolation.
 
 Hover checks cover sustained XYZ stops at different pitch angles, propulsion
 restart, ordinary and simulated rocket removal, default and custom lifetimes,
