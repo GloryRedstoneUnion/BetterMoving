@@ -101,6 +101,13 @@ dependencies {
     if (project.hasProperty('bettermovingModMenuTest')) {
         modRuntimeOnly "com.terraformersmc:modmenu:${project.mod_menu_version}"
     }
+    if (project.hasProperty('bettermovingLithiumTest')) {
+        if (project.hasProperty('bettermovingLithiumJar')) {
+            modRuntimeOnly files(project.property('bettermovingLithiumJar'))
+        } else {
+            modRuntimeOnly 'maven.modrinth:lithium:mc1.20.1-0.11.3-fabric'
+        }
+    }
 
     testImplementation platform('org.junit:junit-bom:5.10.2')
     testImplementation 'org.junit.jupiter:junit-jupiter'

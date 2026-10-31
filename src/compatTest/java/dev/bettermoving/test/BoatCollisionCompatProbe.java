@@ -38,12 +38,13 @@ public final class BoatCollisionCompatProbe {
                     verifyCollisions(client, origin, type, chest);
                 }
             }
+            verifyEntityAndBorderCollisions(client, origin);
             verifyPaddlingAndFalling(client, origin);
             verifyIsolation(client, origin);
             verifyServerIsolation(client, origin);
             BetterMovingClient.LOGGER.info("Boat noclip compatibility checks passed: all boat and chest boat "
                     + "variants; thick walls, floors and ceilings; virtual platform landing and sliding; "
-                    + "paddling, custom boat speed, natural falling, toggles, configuration, remote drivers, "
+                    + "entity and world border collisions; paddling, custom boat speed, natural falling, toggles, configuration, remote drivers, "
                     + "local passengers, empty boats, players and server isolation");
         } finally {
             client.player.stopRiding();
@@ -94,7 +95,8 @@ public final class BoatCollisionCompatProbe {
             for (Vec3d movement : new Vec3d[] {
                     new Vec3d(6.0, 0.0, 0.0), new Vec3d(-6.0, 0.0, 0.0),
                     new Vec3d(0.0, 0.0, 6.0), new Vec3d(0.0, 0.0, -6.0),
-                    new Vec3d(6.0, -3.0, 6.0), new Vec3d(0.0, 6.0, 0.0)}) {
+                    new Vec3d(6.0, -3.0, 6.0), new Vec3d(3.0, -3.0, 6.0),
+                    new Vec3d(6.0, -3.0, 3.0), new Vec3d(0.0, 6.0, 0.0)}) {
                 boat.setPosition(start);
                 boat.move(MovementType.SELF, movement);
                 vectorClose("Noclip through real blocks for " + type + " chest=" + chest,
@@ -131,6 +133,44 @@ public final class BoatCollisionCompatProbe {
             client.player.stopRiding();
             boat.discard();
             BetterMovingConfigs.VIRTUAL_PLATFORM.setBooleanValue(false);
+        }
+    }
+
+    private static void verifyEntityAndBorderCollisions(MinecraftClient client, BlockPos origin) {
+        Vec3d start = new Vec3d(origin.getX() + 0.5, origin.getY(), origin.getZ() + 0.5);
+        BoatEntity boat = new BoatEntity(client.world, start.x, start.y, start.z);
+        BoatEntity obstacle = new BoatEntity(client.world, start.x + 3.0, start.y, start.z);
+        BetterMovingConfigs.BOAT_NOCLIP.setBooleanValue(true);
+        BetterMovingConfigs.VIRTUAL_PLATFORM.setBooleanValue(false);
+        check(client.player.startRiding(boat, true), "Could not mount entity collision probe");
+        client.world.addEntity(obstacle.getId(), obstacle);
+        var border = client.world.getWorldBorder();
+        double centerX = border.getCenterX();
+        double centerZ = border.getCenterZ();
+        double size = border.getSize();
+        try {
+            check(!client.world.getEntityCollisions(boat,
+                    boat.getBoundingBox().stretch(6.0, 0.0, 0.0)).isEmpty(),
+                    "Entity collision probe has no obstacle shape");
+            boat.move(MovementType.SELF, new Vec3d(6.0, 0.0, 0.0));
+            close("Noclip must retain other boat collision",
+                    obstacle.getBoundingBox().minX - boat.getWidth() / 2.0, boat.getX());
+            check(boat.horizontalCollision, "Noclip lost entity collision flags");
+            client.world.removeEntity(obstacle.getId(), net.minecraft.entity.Entity.RemovalReason.DISCARDED);
+
+            border.setCenter(start.x, start.z);
+            border.setSize(8.0);
+            boat.setPosition(start);
+            boat.move(MovementType.SELF, new Vec3d(6.0, 0.0, 0.0));
+            close("Noclip must retain world border collision",
+                    Math.ceil(border.getBoundEast()) - boat.getWidth() / 2.0, boat.getX());
+            check(boat.horizontalCollision, "Noclip lost world border collision flags");
+        } finally {
+            border.setCenter(centerX, centerZ);
+            border.setSize(size);
+            client.world.removeEntity(obstacle.getId(), net.minecraft.entity.Entity.RemovalReason.DISCARDED);
+            client.player.stopRiding();
+            boat.discard();
         }
     }
 

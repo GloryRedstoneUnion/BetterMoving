@@ -11,6 +11,8 @@ Build this version using the instructions below, or download a published version
 from [GitHub Releases](https://github.com/GloryRedstoneUnion/BetterMoving/releases).
 Version 1.14.5 adds `Boat noclip`: locally driven boats can pass through real
 blocks while retaining collision with `Virtual platform`.
+It also fixes a startup crash with Lithium 0.11.3 caused by the boat collision
+hook targeting a method that Lithium replaces.
 
 Install BetterMoving only on the client. It changes local movement prediction,
 not server rules. Servers can reject or correct movement, and server-side
@@ -363,6 +365,11 @@ Run the disposable client compatibility suite:
 ```
 
 Add `-PbettermovingModMenuTest` to include optional Mod Menu integration.
+Add `-PbettermovingLithiumTest` to run with Lithium 0.11.3. To use an already
+downloaded official JAR, also pass `-PbettermovingLithiumJar=path/to/lithium.jar`.
+Lithium is only a test dependency and is not required by BetterMoving. Run
+the platform, boat speed, and boat noclip checks both with and without it when
+changing movement collisions.
 The suite covers configuration persistence, fluid models, both platforms,
 sprint restrictions, slippery-block friction, simulated potion formulas,
 Levitation and Slowness overrides, Elytra firework behavior, local Riptide,
@@ -379,6 +386,7 @@ targets, live toggling, settings persistence, and client/server isolation.
 Boat noclip checks exercise real movement through thick walls, floors, and
 ceilings for every boat and chest boat variant. They verify virtual-platform
 landing and sliding, natural falling, ordinary and custom-speed paddling,
+preserved entity and world border collisions,
 toggle and hotkey persistence, driver changes, empty boats, local passengers,
 players on foot, general world collision queries, and integrated-server isolation.
 
