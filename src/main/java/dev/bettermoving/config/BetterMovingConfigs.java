@@ -86,6 +86,14 @@ public final class BetterMovingConfigs implements IConfigHandler {
                     comment("ignoreSprintHunger"),
                     prettyName("ignoreSprintHunger"));
 
+    public static final ConfigBooleanHotkeyed BOAT_NOCLIP =
+            new ConfigBooleanHotkeyed(
+                    "boatNoclip",
+                    false,
+                    "",
+                    comment("boatNoclip"),
+                    prettyName("boatNoclip"));
+
     public static final ConfigBooleanHotkeyed SIMULATE_BOAT_SPEED =
             new ConfigBooleanHotkeyed(
                     "simulateBoatSpeed",
@@ -257,6 +265,7 @@ public final class BetterMovingConfigs implements IConfigHandler {
             MODEL,
             VIRTUAL_PLATFORM,
             VOID_PROTECTION_PLATFORM,
+            BOAT_NOCLIP,
             SIMULATE_BOAT_SPEED,
             SIMULATED_BOAT_TARGET_SPEED,
             IGNORE_SPRINT_HUNGER,
@@ -286,6 +295,7 @@ public final class BetterMovingConfigs implements IConfigHandler {
             IGNORE_FLUID_PHYSICS,
             VIRTUAL_PLATFORM,
             VOID_PROTECTION_PLATFORM,
+            BOAT_NOCLIP,
             SIMULATE_BOAT_SPEED,
             IGNORE_SPRINT_HUNGER,
             IGNORE_SLIPPERY_BLOCKS,
@@ -310,6 +320,7 @@ public final class BetterMovingConfigs implements IConfigHandler {
             MODEL,
             VIRTUAL_PLATFORM,
             VOID_PROTECTION_PLATFORM,
+            BOAT_NOCLIP,
             SIMULATE_BOAT_SPEED,
             IGNORE_SPRINT_HUNGER,
             IGNORE_SLIPPERY_BLOCKS,

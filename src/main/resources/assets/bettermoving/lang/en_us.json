@@ -39,6 +39,8 @@
   "bettermoving.config.comment.blockNonElytraFireworkUse": "Prevent launching free-flying fireworks.",
   "bettermoving.config.name.simulateElytraFireworkSpeed": "Simulate Elytra firework target speed",
   "bettermoving.config.name.simulateBoatSpeed": "Simulate boat target speed",
+  "bettermoving.config.name.boatNoclip": "Boat noclip",
+  "bettermoving.config.comment.boatNoclip": "Ignore real block movement collisions for the boat you drive, including walls, floors, and ceilings. Virtual platform still supports the hull. Supports chest boats, bamboo rafts, and simulated boat target speed. Only affects local movement; servers can correct it.",
   "bettermoving.config.comment.simulateBoatSpeed": "Adjust paddle acceleration toward the configured horizontal target speed for the boat you drive. Preserve steering, reverse paddling, coasting, gravity, and buoyancy. Supports chest boats, bamboo rafts, and Virtual platform.",
   "bettermoving.config.name.simulatedBoatTargetSpeed": "Simulated boat target speed (m/s)",
   "bettermoving.config.comment.simulatedBoatTargetSpeed": "Target horizontal speed while continuously paddling forward with Simulate boat target speed enabled. Defaults to 8 m/s; accepts 0 to Double.MAX_VALUE. Converted to meters per tick using V / 20. Reverse and turn-only paddling retain their vanilla proportions. At 0, paddling adds no horizontal acceleration; existing momentum still decays normally.",

@@ -5,6 +5,7 @@
   "refmap": "bettermoving-refmap.json",
   "client": [
     "BoatEntitySpeedMixin",
+    "EntityBoatCollisionMixin",
     "ClientPlayerInteractionManagerMixin",
     "ClientPlayerRiptideMixin",
     "LivingEntityRiptideMixin",

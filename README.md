@@ -5,14 +5,12 @@ configurable movement overrides through a MaLiLib configuration screen,
 including fluid movement, a momentum-reset hotkey, invisible platforms,
 simulated potion effects, client-side Riptide, boat speed, and Elytra firework controls.
 
-Current release: **[1.14.4](https://github.com/GloryRedstoneUnion/BetterMoving/releases/tag/v1.14.4)** for Minecraft 1.20.1.
+Current version: **1.14.5** for Minecraft 1.20.1.
 
-Download the [installable JAR](https://github.com/GloryRedstoneUnion/BetterMoving/releases/download/v1.14.4/bettermoving-1.14.4.jar)
-or build this version using the instructions below.
-Version 1.14.4 fixes locally driven boats falling through `Virtual platform`,
-including chest boats and bamboo rafts. Enabling the platform while driving
-a boat records the bottom of the hull as its fixed height. It also adds a
-configurable horizontal target speed for locally driven boats.
+Build this version using the instructions below, or download a published version
+from [GitHub Releases](https://github.com/GloryRedstoneUnion/BetterMoving/releases).
+Version 1.14.5 adds `Boat noclip`: locally driven boats can pass through real
+blocks while retaining collision with `Virtual platform`.
 
 Install BetterMoving only on the client. It changes local movement prediction,
 not server rules. Servers can reject or correct movement, and server-side
@@ -34,11 +32,11 @@ hotkey works without Mod Menu.
 
 1. Install Fabric Loader for Minecraft 1.20.1.
 2. Place compatible Fabric API and MaLiLib JARs in the instance's `mods` folder.
-3. Download [bettermoving-1.14.4.jar](https://github.com/GloryRedstoneUnion/BetterMoving/releases/download/v1.14.4/bettermoving-1.14.4.jar)
-   and place it in the same `mods` folder.
+3. Build `bettermoving-1.14.5.jar`, or download an installable JAR from GitHub
+   Releases, and place it in the same `mods` folder.
 4. Optionally install Mod Menu, then launch Minecraft.
 
-The [sources JAR](https://github.com/GloryRedstoneUnion/BetterMoving/releases/download/v1.14.4/bettermoving-1.14.4-sources.jar) is for source inspection.
+The `-sources.jar` is for source inspection.
 Do not install the sources JAR as a mod.
 
 ## Configuration
@@ -112,6 +110,23 @@ Empty boats and boats driven by other entities remain unaffected.
 
 Toggle the option off and on to record a different height. Respawning,
 reconnecting, or changing dimension also captures a fresh height.
+
+### Boat noclip
+
+`Boat noclip` lets the boat controlled by the local player pass through real
+block collision shapes, including walls, floors, and ceilings. Gravity still
+applies: without a virtual platform, the boat can fall through real ground.
+With `Virtual platform` enabled, the hull lands on its recorded height and can
+slide or paddle through walls without falling through the platform. The
+platform keeps its existing height when the player boards or leaves the boat.
+
+The toggle is disabled and unbound by default and supports a hotkey. It works
+with boats, chest boats, bamboo rafts, and `Simulate boat target speed`.
+Disabling it or leaving the driver's seat immediately restores normal block
+collisions. Empty boats, remote drivers, local second passengers, and players
+on foot retain their normal collisions. Entity collisions, the world border,
+world blocks, rendering, interactions, and server-side physics remain unchanged.
+Servers can still correct the boat's movement.
 
 ### Boat target speed
 
@@ -326,7 +341,7 @@ Build the mod, run unit tests, and compile the client compatibility suite:
 ```
 
 On Windows, use `gradlew.bat` instead of `./gradlew`. The installable JAR is
-`build/libs/bettermoving-1.14.4.jar`; the `-sources.jar` is for source
+`build/libs/bettermoving-1.14.5.jar`; the `-sources.jar` is for source
 inspection only.
 
 Run the disposable client compatibility suite:
@@ -337,6 +352,7 @@ Run the disposable client compatibility suite:
   -PbettermovingMovementCompatTest \
   -PbettermovingPlatformCompatTest \
   -PbettermovingBoatSpeedCompatTest \
+  -PbettermovingBoatCollisionCompatTest \
   -PbettermovingSprintCompatTest \
   -PbettermovingSlipperinessCompatTest \
   -PbettermovingPotionEffectsCompatTest \
@@ -359,6 +375,12 @@ Boat speed checks measure real per-tick displacement and equilibrium on water,
 stone, ice, blue ice, and virtual platforms. They also cover all boat and chest
 boat variants, reverse and steering inputs, gravity, coasting, zero and maximum
 targets, live toggling, settings persistence, and client/server isolation.
+
+Boat noclip checks exercise real movement through thick walls, floors, and
+ceilings for every boat and chest boat variant. They verify virtual-platform
+landing and sliding, natural falling, ordinary and custom-speed paddling,
+toggle and hotkey persistence, driver changes, empty boats, local passengers,
+players on foot, general world collision queries, and integrated-server isolation.
 
 Hover checks cover sustained XYZ stops at different pitch angles, propulsion
 restart, ordinary and simulated rocket removal, default and custom lifetimes,

@@ -63,6 +63,9 @@ if (project.hasProperty('bettermovingCompatTest')) {
         if (project.hasProperty('bettermovingBoatSpeedCompatTest')) {
             jvmArgs '-Dbettermoving.boatSpeedCompatTest=true'
         }
+        if (project.hasProperty('bettermovingBoatCollisionCompatTest')) {
+            jvmArgs '-Dbettermoving.boatCollisionCompatTest=true'
+        }
         if (project.hasProperty('bettermovingSprintCompatTest')) {
             jvmArgs '-Dbettermoving.sprintCompatTest=true'
         }

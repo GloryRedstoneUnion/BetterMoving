@@ -12,6 +12,7 @@ public final class CompatTestClient implements ClientModInitializer {
     private final MovementCompatProbe movementProbe = Boolean.getBoolean("bettermoving.movementCompatTest")
                     || Boolean.getBoolean("bettermoving.platformCompatTest")
                     || Boolean.getBoolean("bettermoving.boatSpeedCompatTest")
+                    || Boolean.getBoolean("bettermoving.boatCollisionCompatTest")
                     || Boolean.getBoolean("bettermoving.sprintCompatTest")
                     || Boolean.getBoolean("bettermoving.slipperinessCompatTest")
                     || Boolean.getBoolean("bettermoving.potionEffectsCompatTest")
