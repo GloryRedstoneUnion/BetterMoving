@@ -5,10 +5,10 @@ configurable movement overrides through a MaLiLib configuration screen,
 including fluid movement, a momentum-reset hotkey, invisible platforms,
 simulated potion effects, client-side Riptide, boat speed, and Elytra firework controls.
 
-Current version: **1.14.4** for Minecraft 1.20.1.
+Current release: **[1.14.4](https://github.com/GloryRedstoneUnion/BetterMoving/releases/tag/v1.14.4)** for Minecraft 1.20.1.
 
-Build this version using the instructions below, or download a published
-version from [GitHub Releases](https://github.com/GloryRedstoneUnion/BetterMoving/releases).
+Download the [installable JAR](https://github.com/GloryRedstoneUnion/BetterMoving/releases/download/v1.14.4/bettermoving-1.14.4.jar)
+or build this version using the instructions below.
 Version 1.14.4 fixes locally driven boats falling through `Virtual platform`,
 including chest boats and bamboo rafts. Enabling the platform while driving
 a boat records the bottom of the hull as its fixed height. It also adds a
@@ -34,11 +34,11 @@ hotkey works without Mod Menu.
 
 1. Install Fabric Loader for Minecraft 1.20.1.
 2. Place compatible Fabric API and MaLiLib JARs in the instance's `mods` folder.
-3. Build `bettermoving-1.14.4.jar`, or download the installable JAR for a
-   published version from GitHub Releases, and place it in the same `mods` folder.
+3. Download [bettermoving-1.14.4.jar](https://github.com/GloryRedstoneUnion/BetterMoving/releases/download/v1.14.4/bettermoving-1.14.4.jar)
+   and place it in the same `mods` folder.
 4. Optionally install Mod Menu, then launch Minecraft.
 
-The `-sources.jar` is for source inspection.
+The [sources JAR](https://github.com/GloryRedstoneUnion/BetterMoving/releases/download/v1.14.4/bettermoving-1.14.4-sources.jar) is for source inspection.
 Do not install the sources JAR as a mod.
 
 ## Configuration
@@ -133,7 +133,7 @@ At `0`, paddling adds no horizontal acceleration; existing momentum still
 decays normally. Disabling the toggle immediately restores vanilla paddle
 acceleration. The feature supports boats, chest boats, and bamboo rafts driven
 by the local player. Empty boats, remotely driven boats, and server-side
-physics are unaffected. Normal movement and paddle synchronization continues.
+physics are unaffected. Normal movement and paddle synchronization continue.
 
 ### Void protection platform
 
