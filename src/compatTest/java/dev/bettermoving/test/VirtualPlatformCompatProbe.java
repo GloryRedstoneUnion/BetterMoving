@@ -13,9 +13,12 @@ import net.minecraft.block.Block;
 import net.minecraft.block.Blocks;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.ClientPlayerEntity;
+import net.minecraft.client.network.OtherClientPlayerEntity;
 import net.minecraft.entity.EntityPose;
 import net.minecraft.entity.MovementType;
 import net.minecraft.entity.decoration.ArmorStandEntity;
+import net.minecraft.entity.vehicle.BoatEntity;
+import net.minecraft.entity.vehicle.ChestBoatEntity;
 import net.minecraft.util.hit.HitResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
@@ -39,6 +42,7 @@ public final class VirtualPlatformCompatProbe {
             verifyConfiguration();
             clearArea(client, floor);
             verifyFixedHeightAndIsolation(client, floor);
+            verifyBoatSupport(client, floor);
             verifyMiningIgnoresVirtualPlatform(client, floor);
             verifyVoidProtectionPlatform(client, floor);
             for (Motion motion : Motion.values()) {
@@ -204,6 +208,120 @@ public final class VirtualPlatformCompatProbe {
         close("Fast diagonal motion Z", before.z + 24.0, player.getZ());
         close("Fast downward collision", height, player.getY());
         BetterMovingConfigs.VIRTUAL_PLATFORM.setBooleanValue(false);
+    }
+
+    private static void verifyBoatSupport(MinecraftClient client, BlockPos floor) {
+        for (BoatEntity.Type type : BoatEntity.Type.values()) {
+            verifyBoatMovement(client, floor, false, type);
+            verifyBoatMovement(client, floor, true, type);
+        }
+        verifyBoatIsolation(client, floor);
+        verifyServerBoatIsolation(client, floor);
+        BetterMovingClient.LOGGER.info("Virtual platform boat checks passed: all boat and chest boat types, "
+                + "sliding, paddling, mounted activation, toggling, dismounting, remote and server isolation");
+    }
+
+    private static void verifyBoatMovement(
+            MinecraftClient client, BlockPos floor, boolean chest, BoatEntity.Type type) {
+        ClientPlayerEntity player = client.player;
+        BetterMovingConfigs.VIRTUAL_PLATFORM.setBooleanValue(false);
+        resetPlayer(client, floor);
+        BetterMovingConfigs.VIRTUAL_PLATFORM.setBooleanValue(true);
+        BoatEntity boat = chest
+                ? new ChestBoatEntity(client.world, player.getX(), floor.getY() + 1.0, player.getZ())
+                : new BoatEntity(client.world, player.getX(), floor.getY() + 1.0, player.getZ());
+        boat.setVariant(type);
+        try {
+            check(player.startRiding(boat, true), "Could not mount the platform test boat");
+            boat.move(MovementType.SELF, new Vec3d(2.0, -2.0, 0.0));
+            close("Locally ridden boat fell through the virtual platform", floor.getY(), boat.getY());
+            check(boat.isOnGround() && boat.verticalCollision, "Boat did not collide with the virtual platform");
+            close("Platform blocked boat sliding", floor.getX() + 2.5, boat.getX());
+
+            boat.setYaw(-90.0F);
+            boat.setVelocity(0.3, 0.0, 0.0);
+            boat.setInputs(false, false, true, false);
+            double startX = boat.getX();
+            for (int tick = 0; tick < 12; tick++) {
+                boat.tick();
+                boat.updatePassengerPosition(player);
+                close("Boat sank while paddling on the platform", floor.getY(), boat.getY());
+                check(boat.isOnGround(), "Boat lost ground collision while paddling");
+            }
+            check(boat.getX() > startX + 0.1, "Platform stopped boat movement input");
+            check(client.world.isSpaceEmpty(boat, boat.getBoundingBox().offset(0.0, -0.5, 0.0)),
+                    "Boat platform leaked into ordinary world collision queries");
+
+            // Retoggling while seated must capture the hull height, not the passenger offset.
+            BetterMovingConfigs.VIRTUAL_PLATFORM.setBooleanValue(false);
+            boat.setPosition(floor.getX() + 0.5, floor.getY() + 0.375, floor.getZ() + 0.5);
+            boat.setVelocity(Vec3d.ZERO);
+            boat.updatePassengerPosition(player);
+            BetterMovingConfigs.VIRTUAL_PLATFORM.setBooleanValue(true);
+            boat.move(MovementType.SELF, new Vec3d(1.0, -1.0, 1.0));
+            close("Mounted activation did not capture the hull height", floor.getY() + 0.375, boat.getY());
+            boat.move(MovementType.SELF, new Vec3d(0.0, 1.0, 0.0));
+            boat.move(MovementType.SELF, new Vec3d(0.0, -2.0, 0.0));
+            close("Boat did not return to the fixed platform", floor.getY() + 0.375, boat.getY());
+
+            player.stopRiding();
+            player.setPosition(floor.getX() + 0.5, floor.getY() + 1.0, floor.getZ() + 0.5);
+            player.move(MovementType.SELF, new Vec3d(0.0, -2.0, 0.0));
+            close("Dismounting changed the fixed platform", floor.getY() + 0.375, player.getY());
+            boat.move(MovementType.SELF, new Vec3d(0.0, -0.5, 0.0));
+            close("An empty boat was still supported", floor.getY() - 0.125, boat.getY());
+
+            boat.setPosition(floor.getX() + 0.5, floor.getY() + 0.375, floor.getZ() + 0.5);
+            check(player.startRiding(boat, true), "Could not remount the platform test boat");
+            BetterMovingConfigs.VIRTUAL_PLATFORM.setBooleanValue(false);
+            boat.move(MovementType.SELF, new Vec3d(0.0, -0.5, 0.0));
+            close("Disabling did not restore boat falling", floor.getY() - 0.125, boat.getY());
+        } finally {
+            player.stopRiding();
+            boat.discard();
+            BetterMovingConfigs.VIRTUAL_PLATFORM.setBooleanValue(false);
+        }
+    }
+
+    private static void verifyBoatIsolation(MinecraftClient client, BlockPos floor) {
+        ClientPlayerEntity player = client.player;
+        resetPlayer(client, floor);
+        BetterMovingConfigs.VIRTUAL_PLATFORM.setBooleanValue(true);
+        BoatEntity boat = new BoatEntity(client.world, player.getX(), floor.getY() + 1.0, player.getZ());
+        OtherClientPlayerEntity remote = new OtherClientPlayerEntity(client.world, player.getGameProfile());
+        try {
+            boat.move(MovementType.SELF, new Vec3d(0.0, -2.0, 0.0));
+            close("Platform affected an empty boat", floor.getY() - 1.0, boat.getY());
+            boat.setPosition(player.getX(), floor.getY() + 1.0, player.getZ());
+            check(remote.startRiding(boat, true), "Could not mount the remote driver");
+            check(player.startRiding(boat, true), "Could not mount the local passenger");
+            boat.move(MovementType.SELF, new Vec3d(0.0, -2.0, 0.0));
+            close("Platform affected a remotely driven boat", floor.getY() - 1.0, boat.getY());
+        } finally {
+            player.stopRiding();
+            remote.stopRiding();
+            boat.discard();
+            BetterMovingConfigs.VIRTUAL_PLATFORM.setBooleanValue(false);
+        }
+    }
+
+    private static void verifyServerBoatIsolation(MinecraftClient client, BlockPos floor) {
+        resetPlayer(client, floor);
+        BetterMovingConfigs.VIRTUAL_PLATFORM.setBooleanValue(true);
+        try {
+            client.getServer().submit(() -> {
+                BoatEntity boat = new BoatEntity(client.getServer().getOverworld(),
+                        floor.getX() + 0.5, floor.getY() + 1.0, floor.getZ() + 0.5);
+                try {
+                    boat.move(MovementType.SELF, new Vec3d(0.0, -2.0, 0.0));
+                    close("Virtual platform changed server boat movement", floor.getY() - 1.0, boat.getY());
+                } finally {
+                    boat.discard();
+                }
+            }).join();
+        } finally {
+            BetterMovingConfigs.VIRTUAL_PLATFORM.setBooleanValue(false);
+        }
     }
 
     private static List<Sample> measure(

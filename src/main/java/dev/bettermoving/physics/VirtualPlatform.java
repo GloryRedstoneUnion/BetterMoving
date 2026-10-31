@@ -6,6 +6,7 @@ import java.util.List;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.vehicle.BoatEntity;
 import net.minecraft.util.math.Box;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.util.shape.VoxelShape;
@@ -35,7 +36,11 @@ public final class VirtualPlatform {
         if (anchoredPlayer != client.player || anchoredWorld != client.player.getWorld()) {
             anchoredPlayer = client.player;
             anchoredWorld = client.player.getWorld();
-            height = client.player.getBoundingBox().minY;
+            Entity support = client.player.getVehicle() instanceof BoatEntity boat
+                            && boat.getControllingPassenger() == client.player
+                    ? boat
+                    : client.player;
+            height = support.getBoundingBox().minY;
         }
     }
 
@@ -80,11 +85,18 @@ public final class VirtualPlatform {
 
     private static boolean isActiveFor(Entity entity) {
         MinecraftClient client = MinecraftClient.getInstance();
-        if (entity != client.player || entity.hasVehicle()) {
+        if (client.player == null || entity.getWorld() != client.player.getWorld()) {
+            return false;
+        }
+        // A locally controlled boat moves instead of its passenger. Keep empty boats,
+        // remote drivers, and other entities outside this movement-only collision.
+        boolean localMovement = entity == client.player && !entity.hasVehicle()
+                || entity instanceof BoatEntity boat && boat.getControllingPassenger() == client.player;
+        if (!localMovement) {
             return false;
         }
         tick(client);
-        return anchoredPlayer == entity && anchoredWorld == entity.getWorld();
+        return anchoredPlayer == client.player && anchoredWorld == entity.getWorld();
     }
 
     private static void clear() {

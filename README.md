@@ -5,14 +5,13 @@ configurable movement overrides through a MaLiLib configuration screen,
 including fluid movement, a momentum-reset hotkey, invisible platforms,
 simulated potion effects, client-side Riptide, and Elytra firework controls.
 
-Current release: **1.14.3** for Minecraft 1.20.1.
+Current version: **1.14.4** for Minecraft 1.20.1.
 
-Download the [installable JAR](https://github.com/GloryRedstoneUnion/BetterMoving/releases/download/v1.14.3/bettermoving-1.14.3.jar)
-from the [1.14.3 release](https://github.com/GloryRedstoneUnion/BetterMoving/releases/tag/v1.14.3),
-or build it using the instructions below.
-This version aligns English option names and descriptions with the revised
-Chinese translations, including the name `Infinite fireworks` and shorter
-feature tooltips.
+Build this version using the instructions below, or download a published
+version from [GitHub Releases](https://github.com/GloryRedstoneUnion/BetterMoving/releases).
+Version 1.14.4 fixes locally driven boats falling through `Virtual platform`,
+including chest boats and bamboo rafts. Enabling the platform while driving
+a boat records the bottom of the hull as its fixed height.
 
 Install BetterMoving only on the client. It changes local movement prediction,
 not server rules. Servers can reject or correct movement, and server-side
@@ -34,12 +33,11 @@ hotkey works without Mod Menu.
 
 1. Install Fabric Loader for Minecraft 1.20.1.
 2. Place compatible Fabric API and MaLiLib JARs in the instance's `mods` folder.
-3. Download [bettermoving-1.14.3.jar](https://github.com/GloryRedstoneUnion/BetterMoving/releases/download/v1.14.3/bettermoving-1.14.3.jar),
-   or build this version, and place it in the same `mods` folder.
+3. Build `bettermoving-1.14.4.jar`, or download the installable JAR for a
+   published version from GitHub Releases, and place it in the same `mods` folder.
 4. Optionally install Mod Menu, then launch Minecraft.
 
-The [sources JAR](https://github.com/GloryRedstoneUnion/BetterMoving/releases/download/v1.14.3/bettermoving-1.14.3-sources.jar)
-is for source inspection.
+The `-sources.jar` is for source inspection.
 Do not install the sources JAR as a mod.
 
 ## Configuration
@@ -105,6 +103,12 @@ behavior continue to use the real world state.
 adds an invisible movement-only floor at that height. Walk, sprint, sneak,
 jump, and land on it like ordinary ground; it is not creative flight.
 
+Locally driven boats, chest boats, and bamboo rafts also collide with this
+floor and can slide or paddle across it. Enabling the option while driving
+records the hull's bottom height instead of the passenger's feet height.
+Boarding or leaving a boat does not change an existing platform's height.
+Empty boats and boats driven by other entities remain unaffected.
+
 Toggle the option off and on to record a different height. Respawning,
 reconnecting, or changing dimension also captures a fresh height.
 
@@ -122,9 +126,10 @@ build height itself. The platform stops local downward movement at that
 boundary. Its height is recalculated for each player and world, including
 dimensions with different minimum build heights.
 
-Both platform options affect only local-player movement collision. They do
-not create world blocks, render a platform, change raycasts or interaction
-targets, or affect other entities. `Void protection platform` and
+`Virtual platform` affects movement collision for the local player and boats
+they drive. `Void protection platform` affects only local-player movement
+collision. Neither creates world blocks, renders a platform, changes raycasts
+or interaction targets, or affects unrelated entities. `Void protection platform` and
 `Virtual platform` are independent and can be enabled together. Void
 protection does not cancel damage or change the server's position checks.
 
@@ -298,7 +303,7 @@ Build the mod, run unit tests, and compile the client compatibility suite:
 ```
 
 On Windows, use `gradlew.bat` instead of `./gradlew`. The installable JAR is
-`build/libs/bettermoving-1.14.3.jar`; the `-sources.jar` is for source
+`build/libs/bettermoving-1.14.4.jar`; the `-sources.jar` is for source
 inspection only.
 
 Run the disposable client compatibility suite:
@@ -322,7 +327,9 @@ The suite covers configuration persistence, fluid models, both platforms,
 sprint restrictions, slippery-block friction, simulated potion formulas,
 Levitation and Slowness overrides, Elytra firework behavior, local Riptide,
 the momentum-reset hotkey, virtual-platform mining-speed isolation, and
-unpowered Elytra hovering.
+unpowered Elytra hovering. Platform checks also cover all boat and chest boat
+variants, sliding and paddling, mounted activation, fixed heights across
+boarding and dismounting, toggling, and remote-driver and server isolation.
 
 Hover checks cover sustained XYZ stops at different pitch angles, propulsion
 restart, ordinary and simulated rocket removal, default and custom lifetimes,
