@@ -4,6 +4,7 @@ BetterMoving is a client-only Fabric mod for Minecraft 1.20.1. It provides
 configurable movement overrides through a MaLiLib configuration screen,
 including fluid movement, a momentum-reset hotkey, invisible platforms,
 simulated potion effects, client-side Riptide, boat speed, and Elytra firework controls.
+It also includes camera steering for locally driven boats.
 
 Current release: **[1.14.6](https://github.com/GloryRedstoneUnion/BetterMoving/releases/tag/v1.14.6)** for Minecraft 1.20.1.
 
