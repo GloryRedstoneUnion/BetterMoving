@@ -4,6 +4,7 @@ import com.google.gson.JsonObject;
 import com.mojang.authlib.GameProfile;
 import dev.bettermoving.BetterMovingClient;
 import dev.bettermoving.config.BetterMovingConfigs;
+import dev.bettermoving.physics.BoatCameraSteering;
 import fi.dy.masa.malilib.config.ConfigUtils;
 import java.util.UUID;
 import net.minecraft.block.Block;
@@ -32,6 +33,7 @@ public final class BoatCollisionCompatProbe {
             BetterMovingConfigs.VOID_PROTECTION_PLATFORM.setBooleanValue(false);
             BetterMovingConfigs.SIMULATE_BOAT_SPEED.setBooleanValue(false);
             verifyConfiguration();
+            verifyCameraSteering(client, origin);
             prepareObstacles(client, origin);
             for (BoatEntity.Type type : BoatEntity.Type.values()) {
                 for (boolean chest : new boolean[] {false, true}) {
@@ -42,7 +44,8 @@ public final class BoatCollisionCompatProbe {
             verifyPaddlingAndFalling(client, origin);
             verifyIsolation(client, origin);
             verifyServerIsolation(client, origin);
-            BetterMovingClient.LOGGER.info("Boat noclip compatibility checks passed: all boat and chest boat "
+            BetterMovingClient.LOGGER.info("Boat camera steering and noclip compatibility checks passed: camera-following yaw, "
+                    + "live view changes, disabled behavior, local-driver activation, configuration; all boat and chest boat "
                     + "variants; thick walls, floors and ceilings; virtual platform landing and sliding; "
                     + "entity and world border collisions; paddling, custom boat speed, natural falling, toggles, configuration, remote drivers, "
                     + "local passengers, empty boats, players and server isolation");
@@ -56,6 +59,26 @@ public final class BoatCollisionCompatProbe {
     }
 
     private static void verifyConfiguration() {
+        check(!BetterMovingConfigs.BOAT_CAMERA_STEERING.getDefaultBooleanValue(),
+                "Boat camera steering must default off");
+        check(BetterMovingConfigs.BOAT_CAMERA_STEERING.getKeybind().getStringValue().isEmpty(),
+                "Boat camera steering must default to an unbound hotkey");
+        check(BetterMovingConfigs.GUI_OPTIONS.contains(BetterMovingConfigs.BOAT_CAMERA_STEERING)
+                        && BetterMovingConfigs.ALL_HOTKEYS.contains(BetterMovingConfigs.BOAT_CAMERA_STEERING),
+                "Boat camera steering is missing from the GUI or registered hotkeys");
+        BetterMovingConfigs.BOAT_CAMERA_STEERING.setBooleanValue(true);
+        BetterMovingConfigs.BOAT_CAMERA_STEERING.getKeybind().setValueFromString("LEFT_ALT,B");
+        JsonObject cameraSteeringSerialized = new JsonObject();
+        ConfigUtils.writeConfigBase(cameraSteeringSerialized, "options", BetterMovingConfigs.OPTIONS);
+        BetterMovingConfigs.BOAT_CAMERA_STEERING.setBooleanValue(false);
+        BetterMovingConfigs.BOAT_CAMERA_STEERING.getKeybind().setValueFromString("");
+        ConfigUtils.readConfigBase(cameraSteeringSerialized, "options", BetterMovingConfigs.OPTIONS);
+        check(BetterMovingConfigs.BOAT_CAMERA_STEERING.getBooleanValue(),
+                "Boat camera steering toggle did not persist");
+        check("LEFT_ALT,B".equals(BetterMovingConfigs.BOAT_CAMERA_STEERING.getKeybind().getStringValue()),
+                "Boat camera steering hotkey did not persist");
+        BetterMovingConfigs.BOAT_CAMERA_STEERING.getKeybind().setValueFromString("");
+
         check(!BetterMovingConfigs.BOAT_NOCLIP.getDefaultBooleanValue(), "Boat noclip must default off");
         check(BetterMovingConfigs.BOAT_NOCLIP.getKeybind().getStringValue().isEmpty(),
                 "Boat noclip must default to an unbound hotkey");
@@ -73,6 +96,35 @@ public final class BoatCollisionCompatProbe {
         check("LEFT_ALT,N".equals(BetterMovingConfigs.BOAT_NOCLIP.getKeybind().getStringValue()),
                 "Boat noclip hotkey did not persist");
         BetterMovingConfigs.BOAT_NOCLIP.getKeybind().setValueFromString("");
+    }
+
+    private static void verifyCameraSteering(MinecraftClient client, BlockPos origin) {
+        Vec3d start = new Vec3d(origin.getX() + 0.5, origin.getY(), origin.getZ() + 0.5);
+        BoatEntity boat = new BoatEntity(client.world, start.x, start.y, start.z);
+        float originalYaw = client.player.getYaw();
+        try {
+            check(client.player.startRiding(boat, true), "Could not mount camera steering probe");
+            BetterMovingConfigs.BOAT_CAMERA_STEERING.setBooleanValue(true);
+            client.player.setYaw(37.0F);
+            boat.setYaw(-90.0F);
+            BoatCameraSteering.tick(client);
+            close("Boat camera steering did not follow the player's view", 37.0, boat.getYaw());
+
+            client.player.setYaw(-123.0F);
+            BoatCameraSteering.tick(client);
+            close("Boat camera steering did not update with the player's view", -123.0, boat.getYaw());
+
+            BetterMovingConfigs.BOAT_CAMERA_STEERING.setBooleanValue(false);
+            boat.setYaw(11.0F);
+            client.player.setYaw(75.0F);
+            BoatCameraSteering.tick(client);
+            close("Disabled boat camera steering changed the boat yaw", 11.0, boat.getYaw());
+        } finally {
+            BetterMovingConfigs.BOAT_CAMERA_STEERING.setBooleanValue(false);
+            client.player.stopRiding();
+            boat.discard();
+            client.player.setYaw(originalYaw);
+        }
     }
 
     private static void verifyCollisions(MinecraftClient client, BlockPos origin,

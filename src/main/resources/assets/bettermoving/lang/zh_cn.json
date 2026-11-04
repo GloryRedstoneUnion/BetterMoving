@@ -41,6 +41,8 @@
   "bettermoving.config.name.simulateBoatSpeed": "模拟船只目标速度",
   "bettermoving.config.name.boatNoclip": "船只穿墙",
   "bettermoving.config.comment.boatNoclip": "本地玩家驾驶的船无视真实方块的移动碰撞，可穿过墙壁、地面和天花板，但仍会停在虚拟平台上。兼容运输船、竹筏和模拟船只目标速度。仅影响客户端移动，服务器仍可能修正位置。",
+  "bettermoving.config.name.boatCameraSteering": "船只视角转向",
+  "bettermoving.config.comment.boatCameraSteering": "本地玩家驾驶船只时，开启后让船只水平角度始终跟随玩家视角。转动视角即可转向，无需使用 A/D。仅影响客户端，其他驾驶者和乘客不受影响。",
   "bettermoving.config.comment.simulateBoatSpeed": "调整本地玩家驾驶船只的划桨推进，使水平速度趋向设定目标。保留转向、倒划、松键滑行、重力及浮力。兼容运输船、竹筏和虚拟平台。",
   "bettermoving.config.name.simulatedBoatTargetSpeed": "模拟船只目标速度（米/秒）",
   "bettermoving.config.comment.simulatedBoatTargetSpeed": "开启“模拟船只目标速度”后，持续向前划船时的水平目标速度。默认 8 米/秒，可填 0 至 Double.MAX_VALUE，按 V / 20 换算为每 tick 速度。倒划和仅转向划桨保留原版速度比例。设为 0 时划桨不再增加水平速度，已有动量仍按原版减速。",

@@ -5,12 +5,12 @@ configurable movement overrides through a MaLiLib configuration screen,
 including fluid movement, a momentum-reset hotkey, invisible platforms,
 simulated potion effects, client-side Riptide, boat speed, and Elytra firework controls.
 
-Current release: **[1.14.5](https://github.com/GloryRedstoneUnion/BetterMoving/releases/tag/v1.14.5)** for Minecraft 1.20.1.
+Current release: **[1.14.6](https://github.com/GloryRedstoneUnion/BetterMoving/releases/tag/v1.14.6)** for Minecraft 1.20.1.
 
-Download the [installable JAR](https://github.com/GloryRedstoneUnion/BetterMoving/releases/download/v1.14.5/bettermoving-1.14.5.jar)
+Download the [installable JAR](https://github.com/GloryRedstoneUnion/BetterMoving/releases/download/v1.14.6/bettermoving-1.14.6.jar)
 or build this version using the instructions below.
-Version 1.14.5 adds `Boat noclip`: locally driven boats can pass through real
-blocks while retaining collision with `Virtual platform`.
+Version 1.14.6 adds `Boat camera steering`: the locally driven boat follows the
+player's camera yaw, so looking around steers the boat without A/D input.
 It also fixes a startup crash with Lithium 0.11.3 caused by the boat collision
 hook targeting a method that Lithium replaces. The boat collision compatibility
 path retains entity, world-border, and virtual-platform collisions.
@@ -35,7 +35,7 @@ hotkey works without Mod Menu.
 
 1. Install Fabric Loader for Minecraft 1.20.1.
 2. Place compatible Fabric API and MaLiLib JARs in the instance's `mods` folder.
-3. Build `bettermoving-1.14.5.jar`, or download an installable JAR from GitHub
+3. Build `bettermoving-1.14.6.jar`, or download an installable JAR from GitHub
    Releases, and place it in the same `mods` folder.
 4. Optionally install Mod Menu, then launch Minecraft.
 
@@ -130,6 +130,19 @@ collisions. Empty boats, remote drivers, local second passengers, and players
 on foot retain their normal collisions. Entity collisions, the world border,
 world blocks, rendering, interactions, and server-side physics remain unchanged.
 Servers can still correct the boat's movement.
+
+### Boat camera steering
+
+`Boat camera steering` keeps the yaw of a boat driven by the local player
+aligned with the player's camera yaw. Turning the camera steers the boat
+without requiring A/D input, while ordinary paddle movement and other boat
+physics continue to run normally. The setting is disabled and unbound by
+default and supports a hotkey.
+
+Only the local driver's boat is affected. Remote drivers, passengers, empty
+boats, and players on foot retain vanilla behavior. The setting changes local
+client movement and rotation; server-side physics and corrections remain
+unchanged.
 
 ### Boat target speed
 
@@ -344,7 +357,7 @@ Build the mod, run unit tests, and compile the client compatibility suite:
 ```
 
 On Windows, use `gradlew.bat` instead of `./gradlew`. The installable JAR is
-`build/libs/bettermoving-1.14.5.jar`; the `-sources.jar` is for source
+`build/libs/bettermoving-1.14.6.jar`; the `-sources.jar` is for source
 inspection only.
 
 Run the disposable client compatibility suite:
@@ -383,6 +396,9 @@ Boat speed checks measure real per-tick displacement and equilibrium on water,
 stone, ice, blue ice, and virtual platforms. They also cover all boat and chest
 boat variants, reverse and steering inputs, gravity, coasting, zero and maximum
 targets, live toggling, settings persistence, and client/server isolation.
+
+Boat camera steering checks verify camera-following yaw, live view changes,
+disabled behavior, local-driver activation, and configuration persistence.
 
 Boat noclip checks exercise real movement through thick walls, floors, and
 ceilings for every boat and chest boat variant. They verify virtual-platform
