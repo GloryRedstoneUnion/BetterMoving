@@ -5,14 +5,15 @@ configurable movement overrides through a MaLiLib configuration screen,
 including fluid movement, a momentum-reset hotkey, invisible platforms,
 simulated potion effects, client-side Riptide, boat speed, and Elytra firework controls.
 
-Current version: **1.14.5** for Minecraft 1.20.1.
+Current release: **[1.14.5](https://github.com/GloryRedstoneUnion/BetterMoving/releases/tag/v1.14.5)** for Minecraft 1.20.1.
 
-Build this version using the instructions below, or download a published version
-from [GitHub Releases](https://github.com/GloryRedstoneUnion/BetterMoving/releases).
+Download the [installable JAR](https://github.com/GloryRedstoneUnion/BetterMoving/releases/download/v1.14.5/bettermoving-1.14.5.jar)
+or build this version using the instructions below.
 Version 1.14.5 adds `Boat noclip`: locally driven boats can pass through real
 blocks while retaining collision with `Virtual platform`.
 It also fixes a startup crash with Lithium 0.11.3 caused by the boat collision
-hook targeting a method that Lithium replaces.
+hook targeting a method that Lithium replaces. The boat collision compatibility
+path retains entity, world-border, and virtual-platform collisions.
 
 Install BetterMoving only on the client. It changes local movement prediction,
 not server rules. Servers can reject or correct movement, and server-side
