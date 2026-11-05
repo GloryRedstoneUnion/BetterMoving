@@ -6,14 +6,15 @@ including fluid movement, a momentum-reset hotkey, invisible platforms,
 simulated potion effects, client-side Riptide, boat speed, and Elytra firework controls.
 It also includes camera steering, strafing, and jumping for locally driven boats.
 
-Current source version: **1.14.7** for Minecraft 1.20.1.
+Current release: **[1.14.7](https://github.com/GloryRedstoneUnion/BetterMoving/releases/tag/v1.14.7)** for Minecraft 1.20.1.
+
+Download the [installable JAR](https://github.com/GloryRedstoneUnion/BetterMoving/releases/download/v1.14.7/bettermoving-1.14.7.jar)
+or build this version using the instructions below.
 
 Version 1.14.7 adds `Boat strafing and jumping`. With `Boat camera steering`
 enabled, A/D move the boat sideways at its forward paddle speed, and holding
 Jump makes it jump with the player's jump height and Jump Boost effects.
 Custom boat speed is supported; Speed effects do not accelerate the boat.
-Build this version using the instructions below. Published downloads are
-available on [GitHub Releases](https://github.com/GloryRedstoneUnion/BetterMoving/releases).
 
 Install BetterMoving only on the client. It changes local movement prediction,
 not server rules. Servers can reject or correct movement, and server-side
@@ -35,8 +36,8 @@ hotkey works without Mod Menu.
 
 1. Install Fabric Loader for Minecraft 1.20.1.
 2. Place compatible Fabric API and MaLiLib JARs in the instance's `mods` folder.
-3. Build `bettermoving-1.14.7.jar`, or download an installable JAR from GitHub
-   Releases, and place it in the same `mods` folder.
+3. Download `bettermoving-1.14.7.jar` from [GitHub Releases](https://github.com/GloryRedstoneUnion/BetterMoving/releases/tag/v1.14.7),
+   or build it locally, and place it in the same `mods` folder.
 4. Optionally install Mod Menu, then launch Minecraft.
 
 The `-sources.jar` is for source inspection.
