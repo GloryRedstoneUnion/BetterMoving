@@ -101,6 +101,9 @@ public final class MovementCompatProbe {
             if (Boolean.getBoolean("bettermoving.boatCollisionCompatTest")) {
                 BoatCollisionCompatProbe.verify(client);
             }
+            if (Boolean.getBoolean("bettermoving.boatPlayerControlsCompatTest")) {
+                BoatPlayerControlsCompatProbe.verify(client);
+            }
             if (Boolean.getBoolean("bettermoving.movementCompatTest")) {
                 verifyDirectLavaMovement(client);
                 verifySwimmingInputMatchesWater(client);

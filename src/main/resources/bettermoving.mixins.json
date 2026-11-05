@@ -5,6 +5,7 @@
   "refmap": "bettermoving-refmap.json",
   "client": [
     "BoatEntitySpeedMixin",
+    "BoatEntityJumpMixin",
     "EntityBoatCollisionMixin",
     "ClientPlayerInteractionManagerMixin",
     "ClientPlayerRiptideMixin",
@@ -21,6 +22,7 @@
     "PlayerEntityMovementMixin",
     "PlayerEntityPotionEffectsMixin",
     "LivingEntityPotionEffectsMixin",
+    "LivingEntityJumpVelocityAccessor",
     "PlayerEntityVirtualPlatformMixin",
     "TridentItemMovementMixin"
   ],

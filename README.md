@@ -4,17 +4,16 @@ BetterMoving is a client-only Fabric mod for Minecraft 1.20.1. It provides
 configurable movement overrides through a MaLiLib configuration screen,
 including fluid movement, a momentum-reset hotkey, invisible platforms,
 simulated potion effects, client-side Riptide, boat speed, and Elytra firework controls.
-It also includes camera steering for locally driven boats.
+It also includes camera steering, strafing, and jumping for locally driven boats.
 
-Current release: **[1.14.6](https://github.com/GloryRedstoneUnion/BetterMoving/releases/tag/v1.14.6)** for Minecraft 1.20.1.
+Current source version: **1.14.7** for Minecraft 1.20.1.
 
-Download the [installable JAR](https://github.com/GloryRedstoneUnion/BetterMoving/releases/download/v1.14.6/bettermoving-1.14.6.jar)
-or build this version using the instructions below.
-Version 1.14.6 adds `Boat camera steering`: the locally driven boat follows the
-player's camera yaw, so looking around steers the boat without A/D input.
-It also fixes a startup crash with Lithium 0.11.3 caused by the boat collision
-hook targeting a method that Lithium replaces. The boat collision compatibility
-path retains entity, world-border, and virtual-platform collisions.
+Version 1.14.7 adds `Boat strafing and jumping`. With `Boat camera steering`
+enabled, A/D move the boat sideways at its forward paddle speed, and holding
+Jump makes it jump with the player's jump height and Jump Boost effects.
+Custom boat speed is supported; Speed effects do not accelerate the boat.
+Build this version using the instructions below. Published downloads are
+available on [GitHub Releases](https://github.com/GloryRedstoneUnion/BetterMoving/releases).
 
 Install BetterMoving only on the client. It changes local movement prediction,
 not server rules. Servers can reject or correct movement, and server-side
@@ -36,7 +35,7 @@ hotkey works without Mod Menu.
 
 1. Install Fabric Loader for Minecraft 1.20.1.
 2. Place compatible Fabric API and MaLiLib JARs in the instance's `mods` folder.
-3. Build `bettermoving-1.14.6.jar`, or download an installable JAR from GitHub
+3. Build `bettermoving-1.14.7.jar`, or download an installable JAR from GitHub
    Releases, and place it in the same `mods` folder.
 4. Optionally install Mod Menu, then launch Minecraft.
 
@@ -144,6 +143,34 @@ Only the local driver's boat is affected. Remote drivers, passengers, empty
 boats, and players on foot retain vanilla behavior. The setting changes local
 client movement and rotation; server-side physics and corrections remain
 unchanged.
+
+### Boat strafing and jumping
+
+Enable `Boat strafing and jumping` together with `Boat camera steering` to
+use player-like controls while driving a boat. The toggle is disabled and
+unbound by default and supports a configurable hotkey.
+
+A/D strafe left and right relative to the camera without turning the boat or
+the player's view. Strafing uses the same propulsion and surface drag as
+forward paddling. With `Simulate boat target speed` enabled, strafing uses
+the configured target speed too. Forward diagonals are normalized to avoid
+an extra speed boost; opposite inputs cancel. Reverse retains its vanilla
+propulsion proportion. Real and simulated Speed effects do not affect boat
+movement.
+
+Hold Jump (Space by default) to jump from ordinary ground, `Virtual platform`,
+or the water surface. The boat uses the player's jump velocity, gravity, and
+vertical damping, lands normally, and can jump again while the key remains
+held. Real Jump Boost and `Simulated jump boost level` affect jump height,
+including the existing potion-override setting. Jumping does not enable
+midair flight; ceilings and ordinary collisions still stop the boat unless
+`Boat noclip` is enabled.
+
+Boats, chest boats, and bamboo rafts are supported. The feature requires the
+local player to be the driver. Disabling either toggle restores ordinary
+boat controls. Empty boats, remote drivers, local second passengers, and
+server-side physics are unaffected; normal server movement corrections
+still apply.
 
 ### Boat target speed
 
@@ -358,7 +385,7 @@ Build the mod, run unit tests, and compile the client compatibility suite:
 ```
 
 On Windows, use `gradlew.bat` instead of `./gradlew`. The installable JAR is
-`build/libs/bettermoving-1.14.6.jar`; the `-sources.jar` is for source
+`build/libs/bettermoving-1.14.7.jar`; the `-sources.jar` is for source
 inspection only.
 
 Run the disposable client compatibility suite:
@@ -370,6 +397,7 @@ Run the disposable client compatibility suite:
   -PbettermovingPlatformCompatTest \
   -PbettermovingBoatSpeedCompatTest \
   -PbettermovingBoatCollisionCompatTest \
+  -PbettermovingBoatPlayerControlsCompatTest \
   -PbettermovingSprintCompatTest \
   -PbettermovingSlipperinessCompatTest \
   -PbettermovingPotionEffectsCompatTest \
@@ -400,6 +428,13 @@ targets, live toggling, settings persistence, and client/server isolation.
 
 Boat camera steering checks verify camera-following yaw, live view changes,
 disabled behavior, local-driver activation, and configuration persistence.
+
+Boat player-control checks compare A/D propulsion with forward paddling on
+water, stone, ice, blue ice, and virtual platforms, with and without custom
+boat speed. They cover camera-relative movement, all boat and chest boat
+variants, normalized diagonals, opposite inputs, Speed isolation, real and
+simulated Jump Boost, player jump curves, takeoff and landing, held Jump,
+ceilings, live toggles, settings persistence, and client/server isolation.
 
 Boat noclip checks exercise real movement through thick walls, floors, and
 ceilings for every boat and chest boat variant. They verify virtual-platform

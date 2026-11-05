@@ -102,6 +102,14 @@ public final class BetterMovingConfigs implements IConfigHandler {
                     comment("boatCameraSteering"),
                     prettyName("boatCameraSteering"));
 
+    public static final ConfigBooleanHotkeyed BOAT_PLAYER_CONTROLS =
+            new ConfigBooleanHotkeyed(
+                    "boatPlayerControls",
+                    false,
+                    "",
+                    comment("boatPlayerControls"),
+                    prettyName("boatPlayerControls"));
+
     public static final ConfigBooleanHotkeyed SIMULATE_BOAT_SPEED =
             new ConfigBooleanHotkeyed(
                     "simulateBoatSpeed",
@@ -275,6 +283,7 @@ public final class BetterMovingConfigs implements IConfigHandler {
             VOID_PROTECTION_PLATFORM,
             BOAT_NOCLIP,
             BOAT_CAMERA_STEERING,
+            BOAT_PLAYER_CONTROLS,
             SIMULATE_BOAT_SPEED,
             SIMULATED_BOAT_TARGET_SPEED,
             IGNORE_SPRINT_HUNGER,
@@ -306,6 +315,7 @@ public final class BetterMovingConfigs implements IConfigHandler {
             VOID_PROTECTION_PLATFORM,
             BOAT_NOCLIP,
             BOAT_CAMERA_STEERING,
+            BOAT_PLAYER_CONTROLS,
             SIMULATE_BOAT_SPEED,
             IGNORE_SPRINT_HUNGER,
             IGNORE_SLIPPERY_BLOCKS,
@@ -332,6 +342,7 @@ public final class BetterMovingConfigs implements IConfigHandler {
             VOID_PROTECTION_PLATFORM,
             BOAT_NOCLIP,
             BOAT_CAMERA_STEERING,
+            BOAT_PLAYER_CONTROLS,
             SIMULATE_BOAT_SPEED,
             IGNORE_SPRINT_HUNGER,
             IGNORE_SLIPPERY_BLOCKS,

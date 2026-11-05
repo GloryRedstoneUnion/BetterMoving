@@ -9,12 +9,9 @@ public final class BoatCameraSteering {
     }
 
     public static void tick(MinecraftClient client) {
-        if (!BetterMovingConfigs.BOAT_CAMERA_STEERING.getBooleanValue()
-                || client.player == null
-                || client.world == null
+        if (client.player == null
                 || !(client.player.getVehicle() instanceof BoatEntity boat)
-                || boat.getWorld() != client.world
-                || boat.getControllingPassenger() != client.player) {
+                || !isActiveFor(boat)) {
             return;
         }
 
@@ -22,5 +19,18 @@ public final class BoatCameraSteering {
         boat.setYaw(yaw);
         boat.setBodyYaw(yaw);
         boat.setHeadYaw(yaw);
+    }
+
+    public static boolean isActiveFor(BoatEntity boat) {
+        MinecraftClient client = MinecraftClient.getInstance();
+        return BetterMovingConfigs.BOAT_CAMERA_STEERING.getBooleanValue()
+                && client.player != null && client.world != null
+                && boat.getWorld() == client.world
+                && client.player.getVehicle() == boat
+                && boat.getControllingPassenger() == client.player;
+    }
+
+    public static boolean usesPlayerControls(BoatEntity boat) {
+        return BetterMovingConfigs.BOAT_PLAYER_CONTROLS.getBooleanValue() && isActiveFor(boat);
     }
 }

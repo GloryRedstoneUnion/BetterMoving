@@ -13,6 +13,7 @@ public final class CompatTestClient implements ClientModInitializer {
                     || Boolean.getBoolean("bettermoving.platformCompatTest")
                     || Boolean.getBoolean("bettermoving.boatSpeedCompatTest")
                     || Boolean.getBoolean("bettermoving.boatCollisionCompatTest")
+                    || Boolean.getBoolean("bettermoving.boatPlayerControlsCompatTest")
                     || Boolean.getBoolean("bettermoving.sprintCompatTest")
                     || Boolean.getBoolean("bettermoving.slipperinessCompatTest")
                     || Boolean.getBoolean("bettermoving.potionEffectsCompatTest")

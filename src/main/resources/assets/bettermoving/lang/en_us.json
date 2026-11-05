@@ -42,6 +42,8 @@
   "bettermoving.config.name.boatNoclip": "Boat noclip",
   "bettermoving.config.comment.boatNoclip": "Ignore real block movement collisions for the boat you drive, including walls, floors, and ceilings. Virtual platform still supports the hull. Supports chest boats, bamboo rafts, and simulated boat target speed. Only affects local movement; servers can correct it.",
   "bettermoving.config.name.boatCameraSteering": "Boat camera steering",
+  "bettermoving.config.name.boatPlayerControls": "Boat strafing and jumping",
+  "bettermoving.config.comment.boatPlayerControls": "Requires Boat camera steering. A/D strafe the boat at its forward paddle speed instead of turning it; compatible with Simulate boat target speed. Hold Jump to jump from ground, Virtual platform, or the water surface using the player's jump height, including real and simulated Jump Boost. Speed effects do not affect boat movement. Only affects the local driver's boat.",
   "bettermoving.config.comment.boatCameraSteering": "When enabled while the local player is driving a boat, keep the boat's yaw aligned with the player's camera yaw. Turning the camera steers the boat without A/D input. Client-only; remote drivers and passengers are unaffected.",
   "bettermoving.config.comment.simulateBoatSpeed": "Adjust paddle acceleration toward the configured horizontal target speed for the boat you drive. Preserve steering, reverse paddling, coasting, gravity, and buoyancy. Supports chest boats, bamboo rafts, and Virtual platform.",
   "bettermoving.config.name.simulatedBoatTargetSpeed": "Simulated boat target speed (m/s)",
