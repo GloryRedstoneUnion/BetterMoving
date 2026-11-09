@@ -9,6 +9,7 @@
     "EntityFlagsProbe",
     "InteractionPacketProbeMixin",
     "RiptideStateProbe",
+    "JumpCooldownProbe",
     "MovementStateProbeMixin",
     "ViaFabricPlusClientPlayerConflictMixin"
   ],

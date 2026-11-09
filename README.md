@@ -4,17 +4,17 @@ BetterMoving is a client-only Fabric mod for Minecraft 1.20.1. It provides
 configurable movement overrides through a MaLiLib configuration screen,
 including fluid movement, a momentum-reset hotkey, invisible platforms,
 simulated potion effects, client-side Riptide, boat speed, and Elytra firework controls.
-It also includes camera steering, strafing, and jumping for locally driven boats.
+It also includes continuous air jumping and camera steering, strafing, and jumping
+for locally driven boats.
 
-Current release: **[1.14.7](https://github.com/GloryRedstoneUnion/BetterMoving/releases/tag/v1.14.7)** for Minecraft 1.20.1.
+Current source version: **1.14.8** for Minecraft 1.20.1 (not yet published).
 
-Download the [installable JAR](https://github.com/GloryRedstoneUnion/BetterMoving/releases/download/v1.14.7/bettermoving-1.14.7.jar)
-or build this version using the instructions below.
+Build this version using the instructions below. The latest published release is
+[1.14.7](https://github.com/GloryRedstoneUnion/BetterMoving/releases/tag/v1.14.7).
 
-Version 1.14.7 adds `Boat strafing and jumping`. With `Boat camera steering`
-enabled, A/D move the boat sideways at its forward paddle speed, and holding
-Jump makes it jump with the player's jump height and Jump Boost effects.
-Custom boat speed is supported; Speed effects do not accelerate the boat.
+Version 1.14.8 adds `Continuous air jumping`. It removes the local player's
+jump cooldown and permits repeated jumps in midair, including real and
+simulated Jump Boost effects.
 
 Install BetterMoving only on the client. It changes local movement prediction,
 not server rules. Servers can reject or correct movement, and server-side
@@ -36,8 +36,8 @@ hotkey works without Mod Menu.
 
 1. Install Fabric Loader for Minecraft 1.20.1.
 2. Place compatible Fabric API and MaLiLib JARs in the instance's `mods` folder.
-3. Download `bettermoving-1.14.7.jar` from [GitHub Releases](https://github.com/GloryRedstoneUnion/BetterMoving/releases/tag/v1.14.7),
-   or build it locally, and place it in the same `mods` folder.
+3. Build `bettermoving-1.14.8.jar` locally and place it in the same `mods` folder,
+   or use an existing published version from [GitHub Releases](https://github.com/GloryRedstoneUnion/BetterMoving/releases).
 4. Optionally install Mod Menu, then launch Minecraft.
 
 The `-sources.jar` is for source inspection.
@@ -271,6 +271,23 @@ The toggle is disabled and unbound by default and works independently of
 Riptide retain vanilla throwing and packets. Other players and server-side
 combat remain unchanged; servers can still correct the simulated movement.
 
+### Continuous air jumping
+
+`Continuous air jumping` removes the local player's jump cooldown and allows
+another jump before landing. Hold Jump to jump upward every tick; release it
+to resume normal falling, or press it again to jump while falling. Each jump
+uses the vanilla jump velocity and retains ordinary horizontal movement.
+
+Real Jump Boost and `Simulated jump boost level` apply through the existing
+jump calculation, including `Override existing potion effects`. Speed effects
+do not increase jump height. The toggle is disabled and unbound by default.
+
+Only jump eligibility changes: the player is not marked as standing on ground,
+and airborne mining penalties and normal block collisions are preserved.
+Swimming, riding, creative flight, Elytra gliding, and active Riptide keep their
+existing movement rules. With `Ignore fluid physics` set to `Air rules`,
+air jumping also works inside fluids; `Water rules` retains swimming.
+
 ### Simulated potion effects
 
 Enable `Simulate potion effects` to use the configured potion levels in
@@ -386,7 +403,7 @@ Build the mod, run unit tests, and compile the client compatibility suite:
 ```
 
 On Windows, use `gradlew.bat` instead of `./gradlew`. The installable JAR is
-`build/libs/bettermoving-1.14.7.jar`; the `-sources.jar` is for source
+`build/libs/bettermoving-1.14.8.jar`; the `-sources.jar` is for source
 inspection only.
 
 Run the disposable client compatibility suite:
@@ -402,6 +419,7 @@ Run the disposable client compatibility suite:
   -PbettermovingSprintCompatTest \
   -PbettermovingSlipperinessCompatTest \
   -PbettermovingPotionEffectsCompatTest \
+  -PbettermovingAirJumpCompatTest \
   -PbettermovingElytraFireworksCompatTest \
   -PbettermovingRiptideCompatTest \
   -PbettermovingMomentumCompatTest \
@@ -417,8 +435,12 @@ changing movement collisions.
 The suite covers configuration persistence, fluid models, both platforms,
 sprint restrictions, slippery-block friction, simulated potion formulas,
 Levitation and Slowness overrides, Elytra firework behavior, local Riptide,
-the momentum-reset hotkey, virtual-platform mining-speed isolation, and
-unpowered Elytra hovering. Platform checks also cover all boat and chest boat
+the momentum-reset hotkey, virtual-platform mining-speed isolation,
+unpowered Elytra hovering, and continuous air jumping. Air jump checks cover
+consecutive real movement ticks, release and re-press, live toggles, real and
+simulated Jump Boost, effect overrides, Speed isolation, fluid models, ground
+and mining state, riding and flight isolation, hotkey persistence, and server
+isolation. Platform checks also cover all boat and chest boat
 variants, sliding and paddling, mounted activation, fixed heights across
 boarding and dismounting, toggling, and remote-driver and server isolation.
 

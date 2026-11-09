@@ -135,6 +135,14 @@ public final class BetterMovingConfigs implements IConfigHandler {
                     comment("ignoreSlipperyBlocks"),
                     prettyName("ignoreSlipperyBlocks"));
 
+    public static final ConfigBooleanHotkeyed CONTINUOUS_AIR_JUMPING =
+            new ConfigBooleanHotkeyed(
+                    "continuousAirJumping",
+                    false,
+                    "",
+                    comment("continuousAirJumping"),
+                    prettyName("continuousAirJumping"));
+
     public static final ConfigBooleanHotkeyed SIMULATE_POTION_EFFECTS =
             new ConfigBooleanHotkeyed(
                     "simulatePotionEffects",
@@ -288,6 +296,7 @@ public final class BetterMovingConfigs implements IConfigHandler {
             SIMULATED_BOAT_TARGET_SPEED,
             IGNORE_SPRINT_HUNGER,
             IGNORE_SLIPPERY_BLOCKS,
+            CONTINUOUS_AIR_JUMPING,
             SIMULATE_RIPTIDE_ANYWHERE,
             CUSTOM_RIPTIDE_CHARGE_TIME,
             RIPTIDE_CHARGE_TIME_TICKS,
@@ -319,6 +328,7 @@ public final class BetterMovingConfigs implements IConfigHandler {
             SIMULATE_BOAT_SPEED,
             IGNORE_SPRINT_HUNGER,
             IGNORE_SLIPPERY_BLOCKS,
+            CONTINUOUS_AIR_JUMPING,
             SIMULATE_RIPTIDE_ANYWHERE,
             CUSTOM_RIPTIDE_CHARGE_TIME,
             SIMULATE_POTION_EFFECTS,
@@ -346,6 +356,7 @@ public final class BetterMovingConfigs implements IConfigHandler {
             SIMULATE_BOAT_SPEED,
             IGNORE_SPRINT_HUNGER,
             IGNORE_SLIPPERY_BLOCKS,
+            CONTINUOUS_AIR_JUMPING,
             SIMULATE_RIPTIDE_ANYWHERE,
             CUSTOM_RIPTIDE_CHARGE_TIME,
             SIMULATE_POTION_EFFECTS,

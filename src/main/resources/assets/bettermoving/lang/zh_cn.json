@@ -15,6 +15,8 @@
   "bettermoving.config.comment.ignoreSprintHunger": "在饱食度<=6时仍然可以疾跑",
   "bettermoving.config.name.ignoreSlipperyBlocks": "忽略方块滑溜度",
   "bettermoving.config.comment.ignoreSlipperyBlocks": "让方块不再脚滑",
+  "bettermoving.config.name.continuousAirJumping": "连续空中跳跃",
+  "bettermoving.config.comment.continuousAirJumping": "取消本地玩家的跳跃冷却，允许在空中再次起跳。按住跳跃键可持续向上跳跃，使用原版起跳速度并兼容真实和模拟跳跃提升。不修改着地状态，不影响游泳、骑乘、创造飞行、鞘翅滑翔和激流。",
   "bettermoving.config.name.simulateRiptideAnywhere": "随处模拟激流",
   "bettermoving.config.comment.simulateRiptideAnywhere": "可以在任何地方使用激流三叉戟",
   "bettermoving.config.name.customRiptideChargeTime": "自定义激流蓄力时长",

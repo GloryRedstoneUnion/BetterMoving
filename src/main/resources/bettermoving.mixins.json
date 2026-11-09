@@ -22,6 +22,7 @@
     "PlayerEntityMovementMixin",
     "PlayerEntityPotionEffectsMixin",
     "LivingEntityPotionEffectsMixin",
+    "LivingEntityAirJumpMixin",
     "LivingEntityJumpVelocityAccessor",
     "PlayerEntityVirtualPlatformMixin",
     "TridentItemMovementMixin"

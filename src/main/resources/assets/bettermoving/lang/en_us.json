@@ -15,6 +15,8 @@
   "bettermoving.config.comment.ignoreSprintHunger": "Allow sprinting at food level 6 or below.",
   "bettermoving.config.name.ignoreSlipperyBlocks": "Ignore slippery blocks",
   "bettermoving.config.comment.ignoreSlipperyBlocks": "Prevent slipping on blocks.",
+  "bettermoving.config.name.continuousAirJumping": "Continuous air jumping",
+  "bettermoving.config.comment.continuousAirJumping": "Remove the local player's jump cooldown and allow jumping again in midair. Hold Jump to keep jumping upward, using vanilla jump velocity and real or simulated Jump Boost. Does not change ground state, swimming, riding, creative flight, Elytra gliding, or Riptide.",
   "bettermoving.config.name.simulateRiptideAnywhere": "Simulate Riptide anywhere",
   "bettermoving.config.comment.simulateRiptideAnywhere": "Use Riptide-enchanted tridents anywhere.",
   "bettermoving.config.name.customRiptideChargeTime": "Custom Riptide charge time",
