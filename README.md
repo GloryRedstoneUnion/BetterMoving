@@ -7,14 +7,17 @@ simulated potion effects, client-side Riptide, boat speed, and Elytra firework c
 It also includes continuous air jumping and camera steering, strafing, and jumping
 for locally driven boats.
 
-Current source version: **1.14.8** for Minecraft 1.20.1 (not yet published).
+Current release: **1.14.8** for Minecraft 1.20.1.
 
-Build this version using the instructions below. The latest published release is
-[1.14.7](https://github.com/GloryRedstoneUnion/BetterMoving/releases/tag/v1.14.7).
+Download the installable JAR from
+[GitHub Releases](https://github.com/GloryRedstoneUnion/BetterMoving/releases/tag/v1.14.8),
+or build it using the instructions below.
 
 Version 1.14.8 adds `Continuous air jumping`. It removes the local player's
 jump cooldown and permits repeated jumps in midair, including real and
 simulated Jump Boost effects.
+English option names and descriptions also follow the updated Chinese wording,
+including the `Level Elytra flight` option for hovering without propulsion.
 
 Install BetterMoving only on the client. It changes local movement prediction,
 not server rules. Servers can reject or correct movement, and server-side
@@ -36,8 +39,8 @@ hotkey works without Mod Menu.
 
 1. Install Fabric Loader for Minecraft 1.20.1.
 2. Place compatible Fabric API and MaLiLib JARs in the instance's `mods` folder.
-3. Build `bettermoving-1.14.8.jar` locally and place it in the same `mods` folder,
-   or use an existing published version from [GitHub Releases](https://github.com/GloryRedstoneUnion/BetterMoving/releases).
+3. Download [bettermoving-1.14.8.jar](https://github.com/GloryRedstoneUnion/BetterMoving/releases/download/v1.14.8/bettermoving-1.14.8.jar)
+   and place it in the same `mods` folder.
 4. Optionally install Mod Menu, then launch Minecraft.
 
 The `-sources.jar` is for source inspection.
@@ -328,7 +331,7 @@ movement and local firework boosts remain compatible.
 
 ### Elytra hovering
 
-`Hover when Elytra unpowered` stops the local player in midair whenever an
+`Level Elytra flight` stops the local player in midair whenever an
 Elytra glide has no active propulsion. It immediately clears X, Y, and Z
 velocity and suppresses inertial gliding, level flight, and falling while
 keeping the glide active. Looking around or holding movement keys does not
