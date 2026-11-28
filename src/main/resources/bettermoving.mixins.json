@@ -11,6 +11,7 @@
     "ClientPlayerRiptideMixin",
     "LivingEntityRiptideMixin",
     "LivingEntityElytraHoverMixin",
+    "LivingEntityElytraViewForceMixin",
     "EntityFallFlyingMixin",
     "FireworkRocketEntityMixin",
     "ClientPlayerMovementMixin",

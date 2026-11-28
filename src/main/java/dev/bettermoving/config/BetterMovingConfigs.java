@@ -183,6 +183,14 @@ public final class BetterMovingConfigs implements IConfigHandler {
                     comment("hoverWhenElytraUnpowered"),
                     prettyName("hoverWhenElytraUnpowered"));
 
+    public static final ConfigBooleanHotkeyed ELYTRA_VIEW_ALIGNED_FORCE =
+            new ConfigBooleanHotkeyed(
+                    "elytraViewAlignedForce",
+                    false,
+                    "",
+                    comment("elytraViewAlignedForce"),
+                    prettyName("elytraViewAlignedForce"));
+
     public static final ConfigBooleanHotkeyed CANCEL_ELYTRA_FIREWORK_ON_STOP =
             new ConfigBooleanHotkeyed(
                     "cancelElytraFireworkOnStop",
@@ -305,6 +313,7 @@ public final class BetterMovingConfigs implements IConfigHandler {
             IGNORE_LEVITATION_AND_SLOWNESS,
             INFINITE_ELYTRA_FIREWORKS,
             HOVER_WHEN_ELYTRA_UNPOWERED,
+            ELYTRA_VIEW_ALIGNED_FORCE,
             CANCEL_ELYTRA_FIREWORK_ON_STOP,
             ELYTRA_FIREWORK_BLOCK_USE,
             BLOCK_NON_ELYTRA_FIREWORK_USE,
@@ -336,6 +345,7 @@ public final class BetterMovingConfigs implements IConfigHandler {
             IGNORE_LEVITATION_AND_SLOWNESS,
             INFINITE_ELYTRA_FIREWORKS,
             HOVER_WHEN_ELYTRA_UNPOWERED,
+            ELYTRA_VIEW_ALIGNED_FORCE,
             CANCEL_ELYTRA_FIREWORK_ON_STOP,
             ELYTRA_FIREWORK_BLOCK_USE,
             BLOCK_NON_ELYTRA_FIREWORK_USE,
@@ -364,6 +374,7 @@ public final class BetterMovingConfigs implements IConfigHandler {
             IGNORE_LEVITATION_AND_SLOWNESS,
             INFINITE_ELYTRA_FIREWORKS,
             HOVER_WHEN_ELYTRA_UNPOWERED,
+            ELYTRA_VIEW_ALIGNED_FORCE,
             CANCEL_ELYTRA_FIREWORK_ON_STOP,
             ELYTRA_FIREWORK_BLOCK_USE,
             BLOCK_NON_ELYTRA_FIREWORK_USE,

@@ -33,6 +33,8 @@
   "bettermoving.config.comment.infiniteElytraFireworks": "不消耗烟花进行加速",
   "bettermoving.config.name.hoverWhenElytraUnpowered": "鞘翅平飞",
   "bettermoving.config.comment.hoverWhenElytraUnpowered": "鞘翅无推进时悬停",
+  "bettermoving.config.name.elytraViewAlignedForce": "鞘翅按视角即时转向",
+  "bettermoving.config.comment.elytraViewAlignedForce": "修复鞘翅在空中由于惯性无法将力完全转向视角朝向问题",
   "bettermoving.config.name.cancelElytraFireworkOnStop": "结束滑翔时取消鞘翅烟花",
   "bettermoving.config.comment.cancelElytraFireworkOnStop": "与“无限鞘翅烟花加速”同时开启时，本地玩家结束鞘翅滑翔会立即移除客户端模拟的烟花火箭，而不是等待其飞行时长结束。",
   "bettermoving.config.name.elytraFireworkBlockUse": "鞘翅烟花方块使用",

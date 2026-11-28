@@ -93,6 +93,9 @@ if (project.hasProperty('bettermovingCompatTest')) {
         if (project.hasProperty('bettermovingElytraHoverCompatTest')) {
             jvmArgs '-Dbettermoving.elytraHoverCompatTest=true'
         }
+        if (project.hasProperty('bettermovingElytraViewForceCompatTest')) {
+            jvmArgs '-Dbettermoving.elytraViewForceCompatTest=true'
+        }
     }
 }
 

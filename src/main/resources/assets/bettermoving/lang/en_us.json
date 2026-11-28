@@ -33,6 +33,8 @@
   "bettermoving.config.comment.infiniteElytraFireworks": "Boost without consuming fireworks.",
   "bettermoving.config.name.hoverWhenElytraUnpowered": "Level Elytra flight",
   "bettermoving.config.comment.hoverWhenElytraUnpowered": "Hover when the Elytra has no propulsion.",
+  "bettermoving.config.name.elytraViewAlignedForce": "Elytra view-aligned steering",
+  "bettermoving.config.comment.elytraViewAlignedForce": "Redirect Elytra's calculated force toward the look direction without changing its magnitude.",
   "bettermoving.config.name.cancelElytraFireworkOnStop": "Cancel Elytra fireworks on glide stop",
   "bettermoving.config.comment.cancelElytraFireworkOnStop": "When enabled together with Infinite fireworks, immediately remove client-simulated firework rockets when the local player stops gliding instead of keeping them until their lifetime ends.",
   "bettermoving.config.name.elytraFireworkBlockUse": "Elytra firework block use",

@@ -74,6 +74,9 @@ public final class MovementCompatProbe {
             if (Boolean.getBoolean("bettermoving.elytraHoverCompatTest")) {
                 ElytraHoverCompatProbe.verify(client);
             }
+            if (Boolean.getBoolean("bettermoving.elytraViewForceCompatTest")) {
+                ElytraViewForceCompatProbe.verify(client);
+            }
             if (Boolean.getBoolean("bettermoving.airJumpCompatTest")) {
                 AirJumpCompatProbe.verify(client);
             }

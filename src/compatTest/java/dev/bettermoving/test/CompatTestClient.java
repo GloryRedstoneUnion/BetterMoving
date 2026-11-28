@@ -22,6 +22,7 @@ public final class CompatTestClient implements ClientModInitializer {
                     || Boolean.getBoolean("bettermoving.riptideCompatTest")
                     || Boolean.getBoolean("bettermoving.momentumCompatTest")
                     || Boolean.getBoolean("bettermoving.elytraHoverCompatTest")
+                    || Boolean.getBoolean("bettermoving.elytraViewForceCompatTest")
             ? new MovementCompatProbe()
             : null;
 
