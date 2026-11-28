@@ -4,20 +4,20 @@ BetterMoving is a client-only Fabric mod for Minecraft 1.20.1. It provides
 configurable movement overrides through a MaLiLib configuration screen,
 including fluid movement, a momentum-reset hotkey, invisible platforms,
 simulated potion effects, client-side Riptide, boat speed, and Elytra firework controls.
-It also includes continuous air jumping and camera steering, strafing, and jumping
-for locally driven boats.
+It also includes continuous air jumping, view-aligned Elytra steering, and camera
+steering, strafing, and jumping for locally driven boats.
 
-Current release: **1.14.8** for Minecraft 1.20.1.
+Current release **1.15.1** supports Minecraft 1.20.1.
 
 Download the installable JAR from
-[GitHub Releases](https://github.com/GloryRedstoneUnion/BetterMoving/releases/tag/v1.14.8),
+[GitHub Releases](https://github.com/GloryRedstoneUnion/BetterMoving/releases/tag/v1.15.1),
 or build it using the instructions below.
 
-Version 1.14.8 adds `Continuous air jumping`. It removes the local player's
-jump cooldown and permits repeated jumps in midair, including real and
-simulated Jump Boost effects.
-English option names and descriptions also follow the updated Chinese wording,
-including the `Level Elytra flight` option for hovering without propulsion.
+Version 1.15.1 adds `Elytra view-aligned steering`. While gliding, the local
+player's complete velocity follows the camera's yaw and pitch immediately,
+preserving the speed calculated for the current tick. This release also fixes
+speed accumulation during repeated turns and adds regression coverage for
+steering combined with fireworks, hovering, and Riptide.
 
 Install BetterMoving only on the client. It changes local movement prediction,
 not server rules. Servers can reject or correct movement, and server-side
@@ -39,7 +39,7 @@ hotkey works without Mod Menu.
 
 1. Install Fabric Loader for Minecraft 1.20.1.
 2. Place compatible Fabric API and MaLiLib JARs in the instance's `mods` folder.
-3. Download [bettermoving-1.14.8.jar](https://github.com/GloryRedstoneUnion/BetterMoving/releases/download/v1.14.8/bettermoving-1.14.8.jar)
+3. Download [bettermoving-1.15.1.jar](https://github.com/GloryRedstoneUnion/BetterMoving/releases/download/v1.15.1/bettermoving-1.15.1.jar)
    and place it in the same `mods` folder.
 4. Optionally install Mod Menu, then launch Minecraft.
 
@@ -349,6 +349,21 @@ does not interrupt hovering. Walking, jumping, ordinary falling, creative
 flight, and other players are unaffected. The option is disabled and unbound
 by default and supports a hotkey.
 
+### Elytra view-aligned steering
+
+`Elytra view-aligned steering` immediately aligns the local player's complete
+Elytra velocity with the camera's yaw and pitch. Looking straight down directs
+movement vertically downward, removing residual horizontal drift.
+
+Movement and drag calculate the speed for each tick before the direction is
+aligned. Reorientation preserves that calculated speed, preventing turning
+corrections from accumulating into extra acceleration during repeated turns.
+
+The toggle is disabled and unbound by default and supports a configurable
+hotkey. It works with `Level Elytra flight`, ordinary and infinite fireworks,
+custom firework target speeds and lifetimes, and simulated Riptide with
+`Custom Riptide charge time`.
+
 ### Elytra fireworks
 
 `Infinite fireworks` simulates a firework rocket while the local player
@@ -406,7 +421,7 @@ Build the mod, run unit tests, and compile the client compatibility suite:
 ```
 
 On Windows, use `gradlew.bat` instead of `./gradlew`. The installable JAR is
-`build/libs/bettermoving-1.14.8.jar`; the `-sources.jar` is for source
+`build/libs/bettermoving-1.15.1.jar`; the `-sources.jar` is for source
 inspection only.
 
 Run the disposable client compatibility suite:
@@ -426,7 +441,8 @@ Run the disposable client compatibility suite:
   -PbettermovingElytraFireworksCompatTest \
   -PbettermovingRiptideCompatTest \
   -PbettermovingMomentumCompatTest \
-  -PbettermovingElytraHoverCompatTest
+  -PbettermovingElytraHoverCompatTest \
+  -PbettermovingElytraViewForceCompatTest
 ```
 
 Add `-PbettermovingModMenuTest` to include optional Mod Menu integration.
@@ -439,7 +455,8 @@ The suite covers configuration persistence, fluid models, both platforms,
 sprint restrictions, slippery-block friction, simulated potion formulas,
 Levitation and Slowness overrides, Elytra firework behavior, local Riptide,
 the momentum-reset hotkey, virtual-platform mining-speed isolation,
-unpowered Elytra hovering, and continuous air jumping. Air jump checks cover
+unpowered Elytra hovering, view-aligned Elytra steering, and continuous air
+jumping. Air jump checks cover
 consecutive real movement ticks, release and re-press, live toggles, real and
 simulated Jump Boost, effect overrides, Speed isolation, fluid models, ground
 and mining state, riding and flight isolation, hotkey persistence, and server
@@ -476,6 +493,14 @@ entity ID changes, network spawn/metadata/removal, local firework packet
 suppression, both Riptide hands, custom charge boundaries through the integer
 maximum, spin expiration and collision, stale spin metadata, hotkey persistence,
 and player/toggle isolation.
+
+View-aligned steering checks compare speed against the ordinary movement
+calculation over sustained turns and verify immediate direction changes,
+vertical and reverse turns, zero and high speeds, hotkey persistence, and
+disabled and non-gliding behavior. Combined checks cover hovering, ordinary
+and infinite rockets, custom target speeds and lifetimes, and both-hand
+custom-charge Riptide, including insufficient charge and propulsion expiry.
+Unit tests also verify speed preservation across 10,000 seeded random turns.
 
 Momentum checks exercise real MaLiLib press, hold, repeat, and release handling,
 all three velocity axes, movement states, default and customized key sharing,
